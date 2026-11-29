@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse 招待コード掲示板｜コードの投稿・共有OK｜参加後48時間以内の入力で10億トークン</title>
+<meta name="description" content="パーソナルAIエージェント『Muse（ミューズ）』の招待コードを投稿・共有できる非公式の掲示板です。参加後48時間以内に設定で招待コードを入力すると、お互いに10億Museトークンがもらえます。自分のコードの投稿も歓迎しています。">
+<style>
+  :root {
+    --navy: #1F3864;
+    --navy-light: #2E5496;
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --border: #D9DEE8;
+    --text: #222222;
+    --muted: #5A6472;
+    --accent-bg: #EEF2FA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; padding: 24px 0 8px; }
+  header h1 { font-size: 1.7rem; margin: 0 0 8px; color: var(--navy); }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  h2 {
+    font-size: 1.2rem; color: var(--navy);
+    border-left: 5px solid var(--navy); padding-left: 10px;
+    margin: 36px 0 14px;
+  }
+  h3 { font-size: 1.02rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; margin: 12px 0;
+  }
+  .admin-card {
+    border: 2px solid var(--navy); background: var(--accent-bg);
+  }
+  .admin-card .tag {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: 0.78rem; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+  }
+  .code-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 6px 0;
+  }
+  .code {
+    font-size: 1.9rem; font-weight: 700; letter-spacing: 0.12em;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--navy);
+  }
+  .copy-btn {
+    background: var(--navy); color: #fff; border: none; cursor: pointer;
+    border-radius: 8px; padding: 9px 18px; font-size: 0.95rem;
+  }
+  .copy-btn:active { background: var(--navy-light); }
+  .copy-btn.copied { background: #2E7D32; }
+  .meta { color: var(--muted); font-size: 0.88rem; }
+  .remain { font-weight: 700; color: var(--navy); }
+  .intro { margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
+  .post-btn {
+    display: inline-block; background: var(--navy); color: #fff; text-decoration: none;
+    border-radius: 8px; padding: 12px 22px; font-size: 1rem; margin: 8px 0;
+  }
+  .steps { padding-left: 1.2em; }
+  .steps li { margin: 6px 0; }
+  .faq p { margin-top: 2px; }
+  .status { color: var(--muted); text-align: center; padding: 18px 0; }
+  footer {
+    margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.85rem; text-align: center;
+  }
+  a { color: var(--navy-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Muse 招待コード掲示板</h1>
+    <p>パーソナルAIエージェント「Muse」の招待コードを探している人と、配りたい人をつなぐ非公式の掲示板です。</p>
+  </header>
+
+  <h2>管理人の招待コード</h2>
+  <div class="card admin-card">
+    <span class="tag">管理人のコード</span>
+    <div class="code-row">
+      <span class="code" id="admin-code"></span>
+      <button class="copy-btn" data-copy-target="admin-code">コピーする</button>
+    </div>
+    <p class="meta">残り <span class="remain" id="admin-remain"></span> 回（投稿時点の申告）</p>
+    <p>Muse に参加して48時間以内に設定でこのコードを入力すると、あなたと管理人の両方に10億 Muse トークンが入ります。無言で使って大丈夫です。入力しても、お互いの名前や情報が相手に表示されることはありません。</p>
+  </div>
+
+  <h2>みんなの投稿</h2>
+  <p>ほかの方が投稿してくれた招待コードです。新しい投稿順に並んでいます。残り回数は投稿した方の申告をもとにした目安で、先に使われた分から減っていきます。</p>
+  <div id="posts"><p class="status">みんなの投稿を読み込み中…</p></div>
+
+  <h2>自分の招待コードを投稿する</h2>
+  <div class="card">
+    <p>自分のコードもこの掲示板に載せることができます。投稿には GitHub アカウントが必要です（無料）。下のボタンから投稿フォーム（GitHub の Issue）が開きます。</p>
+    <a class="post-btn" id="post-link" href="#" target="_blank" rel="noopener">招待コードを投稿する</a>
+    <p class="meta">コードが使われたことが分かったら、自分の投稿（Issue）を編集して「使用された回数」を更新してください。このページの残り回数表示に自動で反映されます。電話番号やメールアドレスなどの個人情報は書かないでください。コードの売買を目的とした投稿はご遠慮ください。</p>
+  </div>
+
+  <h2>招待コードの入力方法</h2>
+  <ol class="steps">
+    <li><strong>Muse に参加する</strong>：公式サイト <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a> からアカウントを作ります。48時間のカウントはこの時点から始まります。</li>
+    <li><strong>48時間以内に設定を開く</strong>：アプリは「設定 → Redeem token」、Web版（muse.ai）は「設定 → 一般 → 使用量 → 招待コードを利用」を開きます。</li>
+    <li><strong>コードを入力して確定する</strong>：この掲示板のコードをコピーして貼り付け、確定します。招待リンクを開いただけでは完了せず、設定での入力確定まで必要です。</li>
+  </ol>
+  <p>48時間を過ぎると入力欄そのものが表示されなくなります。「あとでいいや」がいちばんもったいないパターンなので、参加したらその場で入力するのがおすすめです。入力できるのは1アカウントにつき1回だけです。</p>
+
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <h3>Q. 招待コードの入力欄が見つかりません</h3>
+    <p>入力欄が表示されるのは Muse に参加してから48時間以内だけです。すでに別のコードで引き換えを確定したアカウントでも表示されません。</p>
+
+    <h3>Q. 「無効なコード」と表示されます</h3>
+    <p>そのコードが使用上限（30回）に達している可能性があります。この掲示板で投稿日の新しいコードを試してみてください。また、0（ゼロ）と O（オー）の見間違いや、コピー時の余分な空白でも無効になることがあるので、コピーボタンでそのまま貼り付けるのが確実です。</p>
+
+    <h3>Q. コードを使ったのに特典が反映されません</h3>
+    <p>招待リンクを開いただけでは引き換えは完了しません。アプリまたは Web の設定で、コードの入力と確定まで終わっているか確認してください。</p>
+
+    <h3>Q. 掲示板の「残り回数」とは何ですか？</h3>
+    <p>そのコードがあと何回使えるかの目安で、投稿した方の申告にもとづいています。実際には先に使われた分から減るので、表示より少ない場合や、すでに残り0で使えない場合があります。</p>
+
+    <h3>Q. 自分の招待コードも投稿できますか？</h3>
+    <p>はい。上の「招待コードを投稿する」ボタンから投稿できます。投稿には GitHub アカウントが必要です。</p>
+  </div>
+
+  <h2>Muse とは</h2>
+  <p>Muse は Meta が提供するパーソナルAIエージェントです。メールや予定の整理、調べもの、文章の下書きといった日常の用事を、チャットで頼むことができます。招待コードは新規ユーザー向けの特典の仕組みで、コードを使った人と配った人の両方に10億トークンが入るため、こうしてコードを共有し合う文化が生まれています。</p>
+
+  <footer>
+    <p>このページは個人が運営する非公式の掲示板で、Meta 公式のページではありません。<br>掲載コードの利用は各自の判断でお願いいたします。</p>
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   設定（ここだけ書き換えれば運用できます）
+   ============================================================ */
+const CONFIG = {
+  owner: "Nekowasa",          // GitHub のユーザー名
+  repo: "muse-invite",        // リポジトリ名
+  label: "invite-code",       // 投稿 Issue に付くラベル
+  adminCode: "RVCX3L",        // 管理人の招待コード
+  adminTotal: 30,             // 管理人コードの総枠
+  adminUsed: 2                // 管理人コードが使用された回数（増えたらここを更新）
+};
+
+/* ============================================================
+   データ読み込み層
+   方式を変えるときは、この部分（loadPosts と投稿リンク）だけを
+   差し替えます。画面の描画はそのまま使えます。
+   現在の方式：GitHub Issues（ラベル invite-code の Open な Issue）
+   ============================================================ */
+function issueUrl() {
+  return "https://github.com/" + CONFIG.owner + "/" + CONFIG.repo;
+}
+function newPostUrl() {
+  return issueUrl() + "/issues/new?template=share-invite-code.yml";
+}
+
+async function loadPosts() {
+  // ラベルが無い環境でも動くよう、Open な Issue を全件取得し、
+  // 本文からコードを読み取れたものだけを表示対象にする
+  const api = "https://api.github.com/repos/" + CONFIG.owner + "/" + CONFIG.repo +
+    "/issues?state=open&per_page=100";
+  const res = await fetch(api, { headers: { "Accept": "application/vnd.github+json" } });
+  if (!res.ok) throw new Error("GitHub API error: " + res.status);
+  const issues = await res.json();
+  return issues
+    .filter(it => !it.pull_request)
+    .map(parseIssue)
+    .filter(p => p.code);
+}
+
+function sectionMap(body) {
+  // Issue フォームの本文は「### 見出し\n\n内容」の繰り返しになる
+  const map = {};
+  const parts = String(body || "").split(/^###\s+/m);
+  for (const part of parts) {
+    const nl = part.indexOf("\n");
+    if (nl < 0) continue;
+    const head = part.slice(0, nl).trim();
+    const text = part.slice(nl + 1).trim();
+    if (head) map[head] = text;
+  }
+  return map;
+}
+
+function pickSection(map, keyword) {
+  for (const head of Object.keys(map)) {
+    if (head.indexOf(keyword) >= 0) return map[head];
+  }
+  return "";
+}
+
+function toNumber(text) {
+  const m = String(text || "").match(/\d+/);
+  return m ? parseInt(m[0], 10) : null;
+}
+
+function parseIssue(issue) {
+  const map = sectionMap(issue.body);
+  let code = "";
+  const codeText = pickSection(map, "招待コード");
+  const cm = String(codeText).toUpperCase().match(/[A-Z0-9]{6}/);
+  if (cm) code = cm[0];
+  if (!code) {
+    const tm = String(issue.title || "").toUpperCase().match(/[A-Z0-9]{6}/);
+    if (tm) code = tm[0];
+  }
+  const used = toNumber(pickSection(map, "使用された回数"));
+  const total = toNumber(pickSection(map, "総枠"));
+  const intro = pickSection(map, "ひとこと");
+  return {
+    code: code,
+    used: used,
+    total: total,
+    intro: intro,
+    url: issue.html_url,
+    date: issue.created_at
+  };
+}
+
+/* ============================================================
+   描画
+   ============================================================ */
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function remainText(post) {
+  if (post.total != null && post.used != null) {
+    const remain = Math.max(post.total - post.used, 0);
+    return "残り " + remain + " 回";
+  }
+  if (post.used != null) return "使用 " + post.used + " 回";
+  return "";
+}
+
+function renderPosts(posts) {
+  const box = document.getElementById("posts");
+  if (!posts.length) {
+    box.innerHTML = '<p class="status">まだ投稿がありません。最初の投稿をお待ちしています。</p>';
+    return;
+  }
+  box.innerHTML = posts.map(function (p, i) {
+    const meta = remainText(p);
+    const date = p.date ? new Date(p.date) : null;
+    const dateText = date ? (date.getFullYear() + "/" + (date.getMonth() + 1) + "/" + date.getDate() + " 投稿") : "";
+    return '<div class="card">' +
+      '<div class="code-row">' +
+        '<span class="code" id="post-code-' + i + '">' + escapeHtml(p.code) + "</span>" +
+        '<button class="copy-btn" data-copy-target="post-code-' + i + '">コピーする</button>' +
+      "</div>" +
+      (meta ? '<p class="meta"><span class="remain">' + escapeHtml(meta) + "</span>" +
+        (dateText ? " ・ " + escapeHtml(dateText) : "") + "</p>" : "") +
+      (p.intro ? '<p class="intro">' + escapeHtml(p.intro) + "</p>" : "") +
+      "</div>";
+  }).join("");
+  bindCopyButtons(box);
+}
+
+function bindCopyButtons(root) {
+  root.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      const target = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!target) return;
+      const text = target.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const original = btn.textContent;
+      btn.textContent = "コピーしました";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, 1600);
+    });
+  });
+}
+
+async function main() {
+  // 管理人カード
+  document.getElementById("admin-code").textContent = CONFIG.adminCode;
+  document.getElementById("admin-remain").textContent =
+    Math.max(CONFIG.adminTotal - CONFIG.adminUsed, 0);
+  bindCopyButtons(document);
+
+  // 投稿リンク
+  document.getElementById("post-link").href = newPostUrl();
+
+  // みんなの投稿
+  const box = document.getElementById("posts");
+  try {
+    const posts = await loadPosts();
+    renderPosts(posts);
+  } catch (e) {
+    box.innerHTML = '<p class="status">投稿の読み込みに失敗しました。時間をおいて開き直すか、' +
+      '<a href="' + issueUrl() + '/issues" target="_blank" rel="noopener">GitHub の Issue 一覧</a>' +
+      "で直接ご覧ください。</p>";
+  }
+}
+
+main();
+</script>
+</body>
+</html>

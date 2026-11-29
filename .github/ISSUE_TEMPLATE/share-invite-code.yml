@@ -1,0 +1,37 @@
+name: 🎁 招待コードを投稿する
+description: あなたの Muse 招待コードを掲示板に載せます
+title: "[招待コード] "
+labels: ["invite-code"]
+body:
+  - type: input
+    id: code
+    attributes:
+      label: あなたの Muse 招待コード
+      placeholder: 例：RVCX3L
+    validations:
+      required: true
+  - type: input
+    id: used
+    attributes:
+      label: 使用された回数（今の時点）
+      description: 誰かが使ってくれたら、この Issue を編集して数字を更新してください。掲示板ページの残り回数表示に自動で反映されます
+      placeholder: 例：2
+  - type: input
+    id: total
+    attributes:
+      label: 招待コードの総枠（分かれば）
+      description: 分からなければ空欄で大丈夫です。入力すると残り回数が自動で計算されます
+      placeholder: 例：30
+  - type: textarea
+    id: intro
+    attributes:
+      label: ひとこと
+      description: Muse を何に使っているかなど、ひとこと添えてください
+      placeholder: 例：Muse でメールと予定を整理しています。無言使用 OK です
+  - type: checkboxes
+    id: notice
+    attributes:
+      label: 注意事項
+      options:
+        - label: 公開の場に、電話番号やメールアドレスなどの個人情報を書かないことに同意します
+          required: true
