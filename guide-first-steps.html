@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse に登録したらまずやること3つ | 初心者ガイド</title>
+<meta name="description" content="MetaのパーソナルAIエージェント「Muse」に登録した直後にやっておきたい3つのことを、初心者向けにまとめました。招待コードの入力（48時間以内）、自分のことの教え方、最初の頼み方のコツを紹介します。">
+<style>
+  :root{
+    --navy:#1F3864; --navy-dark:#152848; --bg:#ffffff; --bg-soft:#f4f6fa;
+    --text:#1a1a2e; --muted:#5a6478; --border:#d9dfea; --accent:#2e5fa3;
+    --ok:#1e7d46;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px;}
+  header{background:var(--navy);color:#fff;padding:32px 0 26px;}
+  header .back{color:#fff;font-size:13px;opacity:.85;text-decoration:none;}
+  header h1{font-size:24px;line-height:1.45;margin:10px 0 8px;}
+  header p{font-size:14px;opacity:.92;}
+  main{padding:26px 0 10px;}
+  h2{font-size:19px;color:var(--navy);border-left:5px solid var(--navy);padding-left:10px;margin:32px 0 12px;}
+  h2:first-child{margin-top:0;}
+  p{margin-bottom:12px;font-size:15px;}
+  .card{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fff;margin-bottom:12px;}
+  .card.admin{border:2px solid var(--navy);background:var(--bg-soft);}
+  .card .label{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.05em;}
+  .code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0;}
+  .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:.12em;color:var(--navy-dark);}
+  .copy-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;}
+  .copy-btn.copied{background:var(--ok);}
+  .steps{counter-reset:step;list-style:none;margin-bottom:8px;}
+  .steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--border);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:30px;}
+  .example{background:var(--bg-soft);border-radius:10px;padding:12px 14px;font-size:14px;margin:8px 0 12px;}
+  ul.tips{list-style:none;}
+  ul.tips li{padding:8px 0 8px 22px;position:relative;border-bottom:1px dashed var(--border);font-size:15px;}
+  ul.tips li:last-child{border-bottom:none;}
+  ul.tips li::before{content:"・";position:absolute;left:4px;color:var(--navy);font-weight:700;}
+  .cta{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:14px;margin:18px 0;}
+  .note{font-size:13px;color:var(--muted);background:var(--bg-soft);border-radius:10px;padding:12px 14px;}
+  footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;font-size:12px;color:var(--muted);}
+  a{color:var(--accent);}
+  strong{color:var(--navy-dark);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./">← 招待コード掲示板トップへ</a>
+    <h1>Muse に登録したら、まずやること3つ</h1>
+    <p>登録おつかれさまでした。Muse は「頼み方」に慣れるほど便利になります。最初にこの3つだけ済ませておくと、その後の体験がかなり変わります。全部で10分くらいです。</p>
+  </div>
+</header>
+<main class="wrap">
+
+  <h2>1. 招待コードを入れる（48時間以内）</h2>
+  <p>まだ入れていない人は、今すぐ入れてください。<strong>参加後48時間を過ぎると、そのアカウントでは二度と入力できません。</strong>これだけは後回しにしないでください。</p>
+  <ol class="steps">
+    <li>アプリは「設定 → Redeem token」、Webは「設定 → 一般 → 使用量 → 招待コードを利用」を開きます。</li>
+    <li>コードを貼り付けて確定します。お互いに10億（1B）トークンが付与されます。</li>
+  </ol>
+  <div class="card admin">
+    <div class="label">使えるコード（管理人のコード）</div>
+    <div class="code-row">
+      <span class="code">RVCX3L</span>
+      <button class="copy-btn" type="button" id="copy-admin">コードをコピー</button>
+    </div>
+    <p class="note" style="background:transparent;padding:0;">残り回数は<a href="./">掲示板トップ</a>で確認できます。すでに他のコードを使った人は、そのままで大丈夫です。</p>
+  </div>
+
+  <h2>2. 自分のことを教える</h2>
+  <p>Muse は、あなたのことを知っているほど的確に動けます。最初にチャットで伝えておくと、その後のやり取りがぐっと楽になります。一度伝えれば覚えてくれるので、毎回説明し直す必要はありません。</p>
+  <p>伝えておくと良いのは、このあたりです。</p>
+  <ul class="tips">
+    <li>名前と、呼んでほしい呼び方</li>
+    <li>住んでいる地域（天気や近所のお店の話が的確になります）</li>
+    <li>よく頼みたいこと（調べもの、文章の下書き、買い物の相談、予定の整理など）</li>
+    <li>苦手なこと、避けてほしいこと</li>
+  </ul>
+  <div class="example">例：「私は◯◯です。京都に住んでいます。調べものと、メールの下書きをよく頼みたいです。返事は短めが好きです。」</div>
+  <p>ついでに、Muse に名前を付けてあげるのもおすすめです。呼び名があると、相棒感が出て続きやすくなります。</p>
+
+  <h2>3. 小さな頼みごとを1つやってみる</h2>
+  <p>最初は、失敗しても困らない小さなことから試すのがコツです。たとえばこのあたりです。</p>
+  <ul class="tips">
+    <li>明日の天気に合わせた服装や持ち物の相談</li>
+    <li>気になっていることを調べてもらう</li>
+    <li>送りたいメールの下書きを作ってもらう</li>
+    <li>冷蔵庫にあるもので献立を考えてもらう</li>
+  </ul>
+  <p>頼み方のコツは、<strong>「何を」「どうなってほしいか」を1文で言う</strong>ことです。思い通りでなかったら、条件を足してもう一度言い直せば大丈夫です。予約や買い物のような実行系のことは、やり取りに慣れてから少しずつ広げていくのが安心です。</p>
+
+  <h2>つまずきやすい点</h2>
+  <ul class="tips">
+    <li>招待コードの入力は、参加後48時間以内だけ。1つのアカウントで使えるのは1回だけです</li>
+    <li>答えがしっくりこないときは、情報が足りていないことが多いです。「予算は◯円まで」「子ども向けに」のように条件を足すと良くなります</li>
+    <li>大事な数字や日付は、最後に自分でも一度確認する習慣をつけると安心です</li>
+  </ul>
+
+  <a class="cta" href="./">招待コード掲示板トップへ（他の人のコード・自分のコードの投稿）</a>
+
+  <p class="note">このページは、Muse 利用者による非公式の初心者ガイドです。機能や画面の名前は変更される場合があります。最新の案内は Muse 公式の表示をご確認ください。</p>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p>このサイトは非公式のファン掲示板です。Muse は Meta のサービスであり、本サイトは Meta と関係ありません。</p>
+  </div>
+</footer>
+<script>
+"use strict";
+document.getElementById("copy-admin").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try { await navigator.clipboard.writeText("RVCX3L"); }
+  catch(err){
+    const ta = document.createElement("textarea");
+    ta.value = "RVCX3L"; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  btn.textContent = "コピーしました";
+  btn.classList.add("copied");
+  setTimeout(() => { btn.textContent = "コードをコピー"; btn.classList.remove("copied"); }, 2000);
+});
+</script>
+</body>
+</html>
