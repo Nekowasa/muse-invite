@@ -188,11 +188,25 @@ function renderAdmin(){
 function renderPosts(posts){
   const box = document.getElementById("posts");
   box.textContent = "";
-  if (!posts || posts.length === 0){
-    box.appendChild(el("p", "status", "まだ投稿がありません。最初の投稿をお待ちしています。"));
+  // 管理人のコードを常に先頭に固定表示する（同じコードの投稿があっても重複させない）
+  const pinned = el("div", "card admin");
+  pinned.appendChild(el("div", "label", "招待コード（管理人）"));
+  const prow = el("div", "code-row");
+  prow.appendChild(el("span", "code", CONFIG.adminCode));
+  prow.appendChild(makeCopyBtn(CONFIG.adminCode));
+  pinned.appendChild(prow);
+  const pmeta = el("p", "meta");
+  pmeta.appendChild(document.createTextNode("管理人 ・ 残り "));
+  pmeta.appendChild(el("span", "remain", Math.max(0, CONFIG.adminTotal - CONFIG.adminUsed) + " 回"));
+  pinned.appendChild(pmeta);
+  box.appendChild(pinned);
+
+  const list = (posts || []).filter(p => p.code !== CONFIG.adminCode);
+  if (list.length === 0){
+    box.appendChild(el("p", "status", "みんなの投稿はまだありません。最初の投稿をお待ちしています。"));
     return;
   }
-  posts.forEach(p => {
+  list.forEach(p => {
     const card = el("div", "card");
     card.appendChild(el("div", "label", "招待コード"));
     const row = el("div", "code-row");
