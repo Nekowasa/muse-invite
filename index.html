@@ -44,7 +44,7 @@
   form.post-form{border:2px solid var(--navy);border-radius:12px;padding:18px;background:var(--bg-soft);}
   form.post-form label{display:block;font-size:13px;font-weight:700;color:var(--navy-dark);margin:12px 0 4px;}
   form.post-form label:first-child{margin-top:0;}
-  form.post-form input[type=text]{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;}
+  form.post-form input[type=text],form.post-form input[type=number]{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;}
   form.post-form input.code-input{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;font-weight:700;}
   form.post-form button{width:100%;margin-top:16px;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;}
   form.post-form button:disabled{background:#9aa7bd;cursor:not-allowed;}
@@ -78,6 +78,8 @@
     <input class="code-input" type="text" id="f-code" name="code" maxlength="6" placeholder="例: ABC123" required>
     <label for="f-name">名前（任意）</label>
     <input type="text" id="f-name" name="name" maxlength="20" placeholder="表示名（なくてもOK）">
+    <label for="f-remain">残り回数（分かる場合のみ・任意）</label>
+    <input type="number" id="f-remain" name="remain" min="1" max="30" inputmode="numeric" placeholder="例: 25">
     <span class="hp"><label>この欄は空のままにしてください<input type="text" id="f-website" name="website" tabindex="-1"></label></span>
     <button type="submit" id="f-submit">このコードを掲示板に載せる</button>
     <p class="form-status" id="f-status"></p>
@@ -215,7 +217,13 @@ function renderPosts(posts){
     card.appendChild(row);
     const d = new Date(p.ts);
     const dateStr = isNaN(d) ? "" : d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate();
-    card.appendChild(el("p", "meta", (p.name ? p.name + " さん" : "匿名") + (dateStr ? " ・ " + dateStr + " 投稿" : "")));
+    const meta = el("p", "meta");
+    meta.appendChild(document.createTextNode((p.name ? p.name + " さん" : "匿名") + (dateStr ? " ・ " + dateStr + " 投稿" : "")));
+    if (p.remain != null && !isNaN(p.remain)){
+      meta.appendChild(document.createTextNode(" ・ 残り "));
+      meta.appendChild(el("span", "remain", p.remain + " 回"));
+    }
+    card.appendChild(meta);
     box.appendChild(card);
   });
 }
@@ -308,6 +316,7 @@ function setupForm(){
       status.textContent = "投稿しました。一覧に載っています。";
       codeInput.value = "";
       document.getElementById("f-name").value = "";
+      document.getElementById("f-remain").value = "";
     } else {
       status.className = "form-status ng";
       status.textContent = "投稿が確認できませんでした。すでに掲載されているコードか、形式が違う可能性があります。";

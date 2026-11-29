@@ -22,7 +22,11 @@ function getSheet_() {
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['timestamp', 'code', 'name']);
+    sh.appendRow(['timestamp', 'code', 'name', 'remain']);
+  }
+  // 旧バージョン（3列）で作られたシートには remain 列の見出しを足す
+  if (sh.getRange(1, 4).getValue() === '') {
+    sh.getRange(1, 4).setValue('remain');
   }
   return sh;
 }
@@ -34,9 +38,11 @@ function doGet(e) {
   for (var i = values.length - 1; i >= 1; i--) {
     var code = String(values[i][1] || '').trim();
     if (!code) continue;
+    var rv = values[i][3];
     posts.push({
       code: code,
       name: String(values[i][2] || ''),
+      remain: (rv === '' || rv === null || typeof rv === 'undefined') ? null : Number(rv),
       ts: new Date(values[i][0]).getTime()
     });
     if (posts.length >= MAX_POSTS) break;
@@ -63,6 +69,18 @@ function doPost(e) {
     }
     var code = String(p.code || '').trim().toUpperCase();
     var name = String(p.name || '').trim().slice(0, 20);
+    var remainRaw = String(p.remain || '').trim();
+    var remain = '';
+    if (remainRaw !== '') {
+      if (!/^\d{1,2}$/.test(remainRaw)) {
+        return resultPage_('NG');
+      }
+      var rv2 = parseInt(remainRaw, 10);
+      if (rv2 < 1 || rv2 > 30) {
+        return resultPage_('NG');
+      }
+      remain = rv2;
+    }
 
     if (!/^[A-Z0-9]{6}$/.test(code)) {
       return resultPage_('NG');
@@ -89,7 +107,7 @@ function doPost(e) {
       return resultPage_('BUSY');
     }
 
-    sh.appendRow([new Date(), code, name]);
+    sh.appendRow([new Date(), code, name, remain]);
     cache.put('cd_' + code, '1', CODE_COOLDOWN_MIN * 60);
 
     // 管理人（スクリプトのオーナー）へ新規投稿をメールで知らせる
@@ -100,6 +118,7 @@ function doPost(e) {
           to,
           '[Muse掲示板] 新しい投稿: ' + code,
           'コード: ' + code + '\n名前: ' + (name || '(なし)') +
+          '\n残り回数: ' + (remain === '' ? '(未記入)' : remain + ' 回') +
           '\n\n問題があればスプレッドシートの行を削除してください。'
         );
       }
