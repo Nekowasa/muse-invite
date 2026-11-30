@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muse 招待コード掲示板 | 1億トークンがもらえるコードを共有</title>
-<meta name="description" content="MetaのパーソナルAIエージェント「Muse」の招待コード掲示板です。コードを入力すると、お互いに10億（1B）トークンがもらえます。投稿はコードを入力するだけ、アカウント登録は不要です。">
+<meta name="description" content="MetaのパーソナルAIエージェント「Muse」の招待コード掲示板です。コードを入力すると、お互いに10億（1B）トークンがもらえます。投稿はコードを入力するだけ、アカウント登録は不要です。Museの使い方（はじめ方）も紹介しています。">
 <style>
   :root{
     --navy:#1F3864; --navy-dark:#152848; --bg:#ffffff; --bg-soft:#f4f6fa;
@@ -69,6 +69,14 @@
 </header>
 <main class="wrap">
 
+  <h2>Museの使い方（はじめての方へ）</h2>
+  <ol class="steps">
+    <li><strong>招待コードを入れる。</strong>登録後 <strong>48時間以内</strong> に、アプリは「設定 → Redeem token」、Webは「設定 → 一般 → 使用量 → 招待コードを利用」から入力します。過ぎると二度と入力できません。コードは下の掲示板からどうぞ。</li>
+    <li><strong>自分のことを教える。</strong>名前や住んでいる地域、よく頼みたいことを最初にチャットで伝えておくと、その後のやり取りが的確になります。一度伝えれば覚えてくれます。</li>
+    <li><strong>小さな頼みごとを1つ試す。</strong>天気に合わせた服装の相談、調べもの、メールの下書きなど、失敗しても困らないことから。「何を」「どうなってほしいか」を1文で言うのがコツです。</li>
+  </ol>
+  <p class="meta" style="margin-bottom:4px;">詳しくは <a href="guide-first-steps.html">初心者ガイド：Muse に登録したらまずやること3つ</a> にまとめています。</p>
+
   <h2>管理人のコード</h2>
   <div id="admin-card"></div>
 
@@ -83,7 +91,7 @@
     <span class="hp"><label>この欄は空のままにしてください<input type="text" id="f-website" name="website" tabindex="-1"></label></span>
     <button type="submit" id="f-submit">このコードを掲示板に載せる</button>
     <p class="form-status" id="f-status"></p>
-    <p class="form-note">アカウント登録は不要です。すでに掲載されているコードは投稿できません。同じコードの再投稿は20分あけてください。投稿されたコードは管理人が確認し、問題があれば削除します。</p>
+    <p class="form-note">アカウント登録は不要です。同じコードも投稿できます（再投稿は20分あけてください）。投稿されたコードは管理人が確認し、問題があれば削除します。</p>
   </form>
   <iframe name="post-target" id="post-target" style="display:none" title="post"></iframe>
 
@@ -118,7 +126,7 @@
   </details>
   <details>
     <summary>投稿したコードを消したいときは？</summary>
-    <p>掲載されているコードは管理人がスプレッドシートで管理しています。削除希望の場合は、同じコードを再投稿せず、管理人までお知らせください（同じコードは重複投稿できません）。</p>
+    <p>掲載されているコードは管理人がスプレッドシートで管理しています。削除希望の場合は管理人までお知らせください。</p>
   </details>
 
   <h2>Muse とは</h2>
@@ -218,7 +226,8 @@ function renderPosts(posts){
     row.appendChild(makeCopyBtn(p.code));
     card.appendChild(row);
     const d = new Date(p.ts);
-    const dateStr = isNaN(d) ? "" : d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate();
+    const pad = n => String(n).padStart(2, "0");
+    const dateStr = isNaN(d) ? "" : d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
     const meta = el("p", "meta");
     meta.appendChild(document.createTextNode((p.name ? p.name + " さん" : "匿名") + (dateStr ? " ・ " + dateStr + " 投稿" : "")));
     if (p.remain != null && !isNaN(p.remain)){
@@ -311,7 +320,7 @@ function setupForm(){
     delete btn.dataset.sending;
     await new Promise(r => setTimeout(r, 1200));
     const posts = await refreshPosts();
-    const found = posts && posts.some(p => p.code === submittedCode);
+    const found = posts && posts.some(p => p.code === submittedCode && (Date.now() - p.ts) < 5 * 60 * 1000);
     if (found){
       localStorage.setItem(LS_KEY, String(Date.now()));
       status.className = "form-status ok";
@@ -321,7 +330,7 @@ function setupForm(){
       document.getElementById("f-remain").value = "";
     } else {
       status.className = "form-status ng";
-      status.textContent = "投稿が確認できませんでした。すでに掲載されているコードか、形式が違う可能性があります。";
+      status.textContent = "投稿が確認できませんでした。同じコードは20分あけてから再投稿してください。形式が違う可能性もあります。";
       btn.disabled = false;
     }
     submittedCode = null;
