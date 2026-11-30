@@ -91,14 +91,10 @@ function doPost(e) {
     var now = Date.now();
     var recentGlobal = 0;
     for (var i = 1; i < values.length; i++) {
-      var c = String(values[i][1] || '').trim().toUpperCase();
-      if (c === code) {
-        return resultPage_('DUP'); // すでに掲載されているコード
-      }
       if (now - new Date(values[i][0]).getTime() < 60 * 1000) recentGlobal++;
     }
 
-    // 削除済みコードのすぐの再投稿を防ぐクールダウン
+    // 同じコードの投稿も可。ただし再投稿は20分あける（クールダウン）
     var cache = CacheService.getScriptCache();
     if (cache.get('cd_' + code)) {
       return resultPage_('COOLDOWN');
